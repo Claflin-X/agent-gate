@@ -144,3 +144,20 @@ python -m agent_gate pack --out dist/agent-gate.pyz
 python -m unittest discover -s tests -v
 
 ```
+
+---
+## 零依赖 AI 工程三件套
+
+本工具属于纯 Python 3.10+ 标准库、零第三方依赖、单文件 `.pyz` 离线交付的 AI 工程质量工具集，三者通过标准 `traces.jsonl` 轨迹契约无缝衔接：
+
+| 工具 | 核心定位 | 上下游联动 |
+| :--- | :--- | :--- |
+| **[rag-probe](https://github.com/Claflin-X/rag-probe)** | RAG 文档切分体检、混合检索与 A/B 诊断 | 上游：`export` 导出检索轨迹（含 `retrieved_ids` 与体检指标）喂给 `agent-gate` |
+| **[mcp-guard](https://github.com/Claflin-X/mcp-guard)** | MCP stdio/HTTP 代理、策略拦截与离线回放 | 上游：录制工具调用流并导出标准化轨迹喂给 `agent-gate` |
+| **[agent-gate](https://github.com/Claflin-X/agent-gate)** | 黑盒 Agent 回归评测、离线审计与基线 Diff 门禁 | 下游：统一消费上游 `traces.jsonl`，在 CI 中执行确定性质量卡点 |
+
+### 典型协同链路
+
+1. **知识库接入与调优阶段**：用 `rag-probe` 完成文档切分体检、混合检索评测与 A/B 策略对比，并通过 `rag-probe.pyz export` 导出检索轨迹。
+2. **工具调用治理阶段**：用 `mcp-guard` 拦截并审计 MCP 工具调用，按需录制回放并导出工具执行轨迹。
+3. **发布与回归门禁阶段**：将上游导出的标准 `traces.jsonl`（统一对齐 `case_id`、`retrieved_ids`、`tool_calls`、`output`、`metrics`、`post_state` 字段）交由 `agent-gate` 执行确定性断言审计与版本基线 Diff。
