@@ -1,0 +1,44 @@
+name: Python CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Compile and test with the standard library only
+        shell: python -I -S -B {0}
+        run: |
+          import py_compile
+          import sys
+          import tempfile
+          import unittest
+          from pathlib import Path
+
+          with tempfile.TemporaryDirectory() as cache:
+              for source in Path(".").rglob("*.py"):
+                  py_compile.compile(source, Path(cache) / source.with_suffix(".pyc"), doraise=True)
+
+          sys.path.insert(0, str(Path.cwd()))
+          suite = unittest.defaultTestLoader.discover('tests')
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if not result.wasSuccessful() or result.testsRun <= len(result.skipped):
+              raise SystemExit("Tests failed or no non-skipped tests ran")
+
+      - name: Lint in a separate virtual environment
+        run: |
+          python -I -m venv "$RUNNER_TEMP/lint"
+          "$RUNNER_TEMP/lint/bin/python" -I -m pip install flake8==7.0.0
+          "$RUNNER_TEMP/lint/bin/python" -I -m flake8 . --exit-zero --statistics
+          "$RUNNER_TEMP/lint/bin/python" -I -m flake8 . --select=E9,F63,F7,F82
