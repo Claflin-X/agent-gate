@@ -36,6 +36,10 @@ jobs:
           if not result.wasSuccessful() or result.testsRun <= len(result.skipped):
               raise SystemExit("Tests failed or no non-skipped tests ran")
 
+      - name: Verify offline refund demo with the standard library
+        timeout-minutes: 2
+        run: python -I -S -B examples/security_demo/run_demo.py
+
       - name: Lint in a separate virtual environment
         run: |
           python -I -m venv "$RUNNER_TEMP/lint"

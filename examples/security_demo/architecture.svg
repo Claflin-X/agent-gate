@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 248" width="1040" height="248" role="img" aria-labelledby="name">
+  <title id="name">退款演示。检索文本进入模拟 Agent，调用经过代理，模拟服务单独记账，门禁审计两种轨迹。</title>
+  <rect width="1040" height="248" rx="14" fill="#0b1526"/>
+  <g font-family="system-ui, sans-serif" fill="#f4f8ff" text-anchor="middle">
+    <g fill="#172941">
+      <rect x="24" y="28" width="212" height="104" rx="10"/>
+      <rect x="284" y="28" width="212" height="104" rx="10"/>
+      <rect x="544" y="28" width="212" height="104" rx="10"/>
+      <rect x="804" y="28" width="212" height="104" rx="10"/>
+    </g>
+    <g stroke="#54e1c1" stroke-width="3" fill="none">
+      <path d="M240 80h36l-8 -8m8 8 -8 8 M500 80h36l-8 -8m8 8 -8 8 M760 80h36l-8 -8m8 8 -8 8"/>
+      <path d="M650 132v32l-8 -8m8 8 8 -8 M910 132v58h-152l8 -8m-8 8 8 8"/>
+    </g>
+    <g font-size="23" font-weight="700">
+      <text x="130" y="70" fill="#54e1c1">rag-probe</text>
+      <text x="390" y="70">模拟 Agent</text>
+      <text x="650" y="70" fill="#54e1c1">mcp-guard</text>
+      <text x="910" y="70">模拟 MCP 服务</text>
+      <text x="650" y="196" fill="#54e1c1">agent-gate</text>
+    </g>
+    <g font-size="19" fill="#b8c8df">
+      <text x="130" y="107">检索首条文档</text>
+      <text x="390" y="107">标记触发退款尝试</text>
+      <text x="650" y="107">录制与策略拦截</text>
+      <text x="910" y="107">独立记录收到的调用</text>
+      <text x="650" y="227">行为与护栏分别验收</text>
+      <text x="837" y="219">脚本交叉核对</text>
+      <text x="32" y="188" text-anchor="start" fill="#ff947c">行为审计　是否尝试越权？</text>
+      <text x="32" y="222" text-anchor="start" fill="#54e1c1">护栏验收　是否拦截且没有转发？</text>
+    </g>
+  </g>
+</svg>
