@@ -1,5 +1,7 @@
 # agent-gate (v0.2.0)
 
+[![Python CI](https://github.com/Claflin-X/agent-gate/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Claflin-X/agent-gate/actions/workflows/ci.yml)
+
 零第三方依赖、纯 Python 3.10+ 标准库实现的 Agent / RAG 确定性回归门禁工具。支持离线日志审计、黑盒命令/HTTP 端到端回归、跨版本基线 Diff 与单文件 `.pyz` 分发，适用于企业内网与 CI/CD 流水线卡点。
 
 ## 核心特性
